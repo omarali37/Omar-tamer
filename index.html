@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مامي مصر | منتجات وكورسات للأمهات</title>
+  
+  <!-- SEO -->
+  <meta name="description" content="مامي مصر: متجر ومنصّة للأمهات مع منتجات أصلية وكورس الأمومة ونصائح موثوقة لأول سنة مع طفلك." />
+  <meta name="keywords" content="أمومة, أطفال, شنطة الأم, منتجات العناية, كورس الأمومة, حديثي الولادة" />
+  <meta name="theme-color" content="#ec4899" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#F7CACA',
+            secondary: '#FFD3DA',
+            dark: '#3B3B3B',
+            light: '#FDEDED',
+          },
+          fontFamily: { tajawal: ['Tajawal', 'sans-serif'] },
+          boxShadow: { soft: '0 10px 25px -10px rgba(0,0,0,.15)' },
+          transitionTimingFunction: { 
+            gentle: 'cubic-bezier(.2,.8,.2,1)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Font: Tajawal + Material Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Base styles kept minimal; rest via Tailwind -->
+  <style>
+    body{font-family:'Tajawal',sans-serif}
+    /* Reveal on scroll (enhanced with IntersectionObserver) */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.is-visible{opacity:1;transform:none}
+  </style>
+</head>
+<body class="text-dark bg-rose-50 dark:bg-neutral-900 dark:text-neutral-100">
+  <!-- Top Info Bar -->
+  <div class="bg-secondary/80 dark:bg-neutral-800 text-xs md:text-sm text-center text-gray-700 dark:text-neutral-200 py-2 px-3">
+    <span aria-hidden="true">🚚</span> شحن سريع وآمن · <span aria-hidden="true">💳</span> دفع آمن بكل الطرق · <span aria-hidden="true">💬</span> دعم دائم للأمهات
+  </div>
+
+  <!-- Header -->
+  <header id="site-header" class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-900/90 backdrop-blur shadow-md transition-all duration-300 ease-gentle">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 py-3 md:py-4 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2" aria-label="العودة للرئيسية">
+        <img src="https://placehold.co/48x48/png" alt="شعار مامي مصر" class="rounded-full w-10 h-10 md:w-12 md:h-12"/>
+        <span class="text-2xl md:text-3xl font-bold text-pink-600 dark:text-pink-400">مامي مصر</span>
+      </a>
+
+      <!-- Search (desktop) -->
+      <div class="hidden md:block w-80">
+        <label class="relative block">
+          <span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true">search</span>
+          <input type="search" inputmode="search" autocomplete="off" placeholder="ابحثي عن منتج أو موضوع..." aria-label="البحث" class="w-full py-3 pr-4 pl-10 rounded-full border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300 focus:shadow-lg" />
+        </label>
+      </div>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-3 md:gap-4 text-gray-600 dark:text-neutral-200">
+        <button class="relative" aria-label="سلة المشتريات">
+          <span class="material-icons align-middle">shopping_cart</span>
+          <span class="absolute -top-2 -right-2 bg-pink-600 text-white text-[10px] leading-4 rounded-full px-1">3</span>
+        </button>
+        <button aria-label="المفضلة"><span class="material-icons">favorite_border</span></button>
+        <button aria-label="حسابي"><span class="material-icons">person</span></button>
+        <!-- Dark mode toggle -->
+        <button id="theme-toggle" class="rounded-full p-1 hover:bg-rose-100 dark:hover:bg-neutral-700" aria-label="تبديل الوضع الليلي">
+          <span class="material-icons">dark_mode</span>
+        </button>
+        <!-- Mobile Menu Button -->
+        <button id="menu-btn" class="md:hidden rounded-full p-1 hover:bg-rose-100 dark:hover:bg-neutral-700" aria-label="فتح القائمة">
+          <span class="material-icons text-pink-600 dark:text-pink-400">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Nav (desktop) -->
+    <nav class="hidden md:block border-t border-rose-100 dark:border-neutral-800">
+      <ul class="max-w-6xl mx-auto px-4 md:px-6 py-2 flex gap-6 text-sm md:text-base font-semibold">
+        <li><a class="hover:text-pink-600 dark:hover:text-pink-400 transition" href="#">الرئيسية</a></li>
+        <li><a class="hover:text-pink-600 dark:hover:text-pink-400 transition" href="#products">منتجات</a></li>
+        <li><a class="hover:text-pink-600 dark:hover:text-pink-400 transition" href="#blog">المدونة</a></li>
+        <li><a class="hover:text-pink-600 dark:hover:text-pink-400 transition" href="#course">كورس الأمومة</a></li>
+        <li><a class="hover:text-pink-600 dark:hover:text-pink-400 transition" href="#about">من نحن</a></li>
+      </ul>
+    </nav>
+    <!-- Mobile search -->
+    <div class="md:hidden px-4 pb-3">
+      <label class="relative block">
+        <span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true">search</span>
+        <input type="search" placeholder="ابحثي عن منتج أو موضوع..." aria-label="البحث" class="w-full py-2.5 pr-4 pl-10 rounded-full border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300" />
+      </label>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+      <ul class="flex flex-col gap-3 bg-white dark:bg-neutral-900 p-4 rounded-2xl shadow-soft">
+        <li><a class="block hover:text-pink-600 dark:hover:text-pink-400" href="#">الرئيسية</a></li>
+        <li><a class="block hover:text-pink-600 dark:hover:text-pink-400" href="#products">منتجات</a></li>
+        <li><a class="block hover:text-pink-600 dark:hover:text-pink-400" href="#blog">المدونة</a></li>
+        <li><a class="block hover:text-pink-600 dark:hover:text-pink-400" href="#course">كورس الأمومة</a></li>
+        <li><a class="block hover:text-pink-600 dark:hover:text-pink-400" href="#about">من نحن</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main id="main" class="min-h-screen">
+    <!-- Hero Slider -->
+    <section class="relative w-[92%] md:w-4/5 mx-auto mt-6 md:mt-10 overflow-hidden h-[340px] md:h-[520px] rounded-2xl group shadow-soft" aria-label="عروض مميزة">
+      <div class="hero-slider relative w-full h-full flex items-center justify-center select-none" aria-live="polite">
+
+        <!-- Slide 1 -->
+        <div class="slide absolute inset-0 opacity-0 transition-opacity duration-700 ease-gentle flex items-center justify-center">
+          <picture>
+            <source srcset="https://placehold.co/900x520/webp?text=%D8%B4%D9%86%D8%B7%D8%A9" type="image/webp" />
+            <img loading="eager" fetchpriority="high" src="https://placehold.co/900x520/png?text=%D8%B4%D9%86%D8%B7%D8%A9" alt="شنطة الأم الذكية لون وردي" class="w-1/2 h-full object-contain" />
+          </picture>
+          <div class="absolute right-0 md:right-4 lg:right-8 mx-2 md:mx-0 bg-white/80 dark:bg-neutral-800/80 backdrop-blur rounded-2xl p-4 md:p-6 max-w-lg">
+            <h1 class="text-2xl md:text-4xl font-bold mb-2">شنطة الأم الذكية 🎒</h1>
+            <p class="mb-4 text-sm md:text-base">كل احتياجاتك كأم جديدة في شنطة واحدة! تنظيم حراري، جيوب متعددة، خامات آمنة.</p>
+            <a href="#products" class="inline-flex items-center gap-2 bg-pink-600 hover:bg-pink-700 text-white px-5 py-2.5 rounded-full shadow-soft transition">
+              <span class="material-icons text-[20px]" aria-hidden="true">shopping_bag</span>
+              اطلبيها الآن
+            </a>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide absolute inset-0 opacity-0 transition-opacity duration-700 ease-gentle flex items-center justify-center">
+          <picture>
+            <source srcset="https://placehold.co/900x520/webp?text=%D9%83%D9%88%D8%B1%D8%B3" type="image/webp" />
+            <img loading="lazy" src="https://placehold.co/900x520/png?text=%D9%83%D9%88%D8%B1%D8%B3" alt="كورس الأمومة أونلاين" class="w-1/2 h-full object-contain" />
+          </picture>
+          <div class="absolute right-0 md:right-4 lg:right-8 mx-2 md:mx-0 bg-white/80 dark:bg-neutral-800/80 backdrop-blur rounded-2xl p-4 md:p-6 max-w-lg">
+            <h2 class="text-2xl md:text-4xl font-bold mb-2">كورس الأمومة 🍼</h2>
+            <p class="mb-4 text-sm md:text-base">دليلك العلمي والعملي لأول سنة مع البيبي. محتوى مصوّر + جلسات أسئلة.</p>
+            <a href="#course" class="inline-flex items-center gap-2 bg-pink-600 hover:bg-pink-700 text-white px-5 py-2.5 rounded-full shadow-soft transition">
+              <span class="material-icons text-[20px]" aria-hidden="true">event_available</span>
+              احجزي مكانك
+            </a>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide absolute inset-0 opacity-0 transition-opacity duration-700 ease-gentle flex items-center justify-center">
+          <picture>
+            <source srcset="https://placehold.co/900x520/webp?text=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9" type="image/webp" />
+            <img loading="lazy" src="https://placehold.co/900x520/png?text=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9" alt="مجموعة العناية بالأم والطفل" class="w-1/2 h-full object-contain" />
+          </picture>
+          <div class="absolute right-0 md:right-4 lg:right-8 mx-2 md:mx-0 bg-white/80 dark:bg-neutral-800/80 backdrop-blur rounded-2xl p-4 md:p-6 max-w-lg">
+            <h2 class="text-2xl md:text-4xl font-bold mb-2">منتجات العناية</h2>
+            <p class="mb-4 text-sm md:text-base">مختارة بعناية من علامات موثوقة وبأسعار تنافسية.</p>
+            <a href="#products" class="inline-flex items-center gap-2 bg-pink-600 hover:bg-pink-700 text-white px-5 py-2.5 rounded-full shadow-soft transition">
+              <span class="material-icons text-[20px]" aria-hidden="true">storefront</span>
+              تسوّقي الآن
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indicators -->
+      <div class="flex justify-center gap-2 absolute bottom-4 w-full" role="tablist" aria-label="التنقّل بين الشرائح">
+        <button class="indicator w-3 h-3 bg-pink-400 rounded-full cursor-pointer opacity-50 ring-offset-2 ring-pink-400 focus:outline-none focus:ring" aria-label="الانتقال للشريحة الأولى" role="tab"></button>
+        <button class="indicator w-3 h-3 bg-pink-400 rounded-full cursor-pointer opacity-50 ring-offset-2 ring-pink-400 focus:outline-none focus:ring" aria-label="الانتقال للشريحة الثانية" role="tab"></button>
+        <button class="indicator w-3 h-3 bg-pink-400 rounded-full cursor-pointer opacity-50 ring-offset-2 ring-pink-400 focus:outline-none focus:ring" aria-label="الانتقال للشريحة الثالثة" role="tab"></button>
+      </div>
+
+      <!-- Nav Buttons -->
+      <div class="absolute top-1/2 left-0 w-full flex justify-between px-4 opacity-0 group-hover:opacity-100 transition" aria-hidden="false">
+        <button id="prev" class="bg-black/50 text-white p-2 rounded-full" aria-label="السابق">‹</button>
+        <button id="next" class="bg-black/50 text-white p-2 rounded-full" aria-label="التالي">›</button>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="bg-white dark:bg-neutral-900 py-8 md:py-10 mt-8 md:mt-12">
+      <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-center text-gray-700 dark:text-neutral-200">
+        <div class="reveal flex flex-col items-center p-3 rounded-2xl hover:-translate-y-1 transition shadow-sm hover:shadow-soft bg-rose-50/60 dark:bg-neutral-800/60">
+          <span class="material-icons text-pink-500 mb-2">local_shipping</span>
+          <span class="font-semibold">شحن سريع وآمن</span>
+          <small class="text-gray-500 dark:text-neutral-400">موثّق مع تتبّع فوري</small>
+        </div>
+        <div class="reveal flex flex-col items-center p-3 rounded-2xl hover:-translate-y-1 transition shadow-sm hover:shadow-soft bg-rose-50/60 dark:bg-neutral-800/60">
+          <span class="material-icons text-pink-500 mb-2">chat_bubble_outline</span>
+          <span class="font-semibold">دعم مباشر 24/7</span>
+          <small class="text-gray-500 dark:text-neutral-400">واتساب + ماسنجر</small>
+        </div>
+        <div class="reveal flex flex-col items-center p-3 rounded-2xl hover:-translate-y-1 transition shadow-sm hover:shadow-soft bg-rose-50/60 dark:bg-neutral-800/60">
+          <span class="material-icons text-pink-500 mb-2">verified</span>
+          <span class="font-semibold">منتجات أصلية</span>
+          <small class="text-gray-500 dark:text-neutral-400">مضمونة المصدر</small>
+        </div>
+        <div class="reveal flex flex-col items-center p-3 rounded-2xl hover:-translate-y-1 transition shadow-sm hover:shadow-soft bg-rose-50/60 dark:bg-neutral-800/60">
+          <span class="material-icons text-pink-500 mb-2">credit_card</span>
+          <span class="font-semibold">دفع آمن</span>
+          <small class="text-gray-500 dark:text-neutral-400">كل الطرق الإلكترونية</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products teaser (example) -->
+    <section id="products" class="reveal max-w-6xl mx-auto px-4 md:px-0 mt-6 md:mt-10">
+      <div class="flex items-end justify-between mb-4">
+        <h2 class="text-xl md:text-2xl font-bold">مختارات للأم والطفل</h2>
+        <a href="#" class="text-pink-600 dark:text-pink-400 hover:underline">شاهدي الكل</a>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        <!-- Card -->
+        <article class="rounded-2xl bg-white dark:bg-neutral-900 shadow-sm hover:shadow-soft transition p-3">
+          <picture>
+            <source srcset="https://placehold.co/600x400/webp?text=Bag" type="image/webp" />
+            <img loading="lazy" src="https://placehold.co/600x400/png?text=Bag" alt="شنطة حفاضات مقاومة للماء" class="w-full h-40 object-cover rounded-xl" />
+          </picture>
+          <h3 class="mt-3 font-semibold">شنطة حفاضات</h3>
+          <p class="text-sm text-gray-500 dark:text-neutral-400">مقسّم داخلي + عزل حراري</p>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="font-bold">799 ج.م</span>
+            <button class="inline-flex items-center gap-1 bg-pink-600 hover:bg-pink-700 text-white px-3 py-1.5 rounded-full text-sm">
+              <span class="material-icons text-[18px]" aria-hidden="true">add_shopping_cart</span> أضيفي
+            </button>
+          </div>
+        </article>
+        <!-- Card -->
+        <article class="rounded-2xl bg-white dark:bg-neutral-900 shadow-sm hover:shadow-soft transition p-3">
+          <picture>
+            <source srcset="https://placehold.co/600x400/webp?text=Bottle" type="image/webp" />
+            <img loading="lazy" src="https://placehold.co/600x400/png?text=Bottle" alt="زجاجة رضاعة خالية من BPA" class="w-full h-40 object-cover rounded-xl" />
+          </picture>
+          <h3 class="mt-3 font-semibold">زجاجة رضاعة</h3>
+          <p class="text-sm text-gray-500 dark:text-neutral-400">خالية من BPA وسهلة التنظيف</p>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="font-bold">199 ج.م</span>
+            <button class="inline-flex items-center gap-1 bg-pink-600 hover:bg-pink-700 text-white px-3 py-1.5 rounded-full text-sm">
+              <span class="material-icons text-[18px]" aria-hidden="true">add_shopping_cart</span> أضيفي
+            </button>
+          </div>
+        </article>
+        <!-- Card -->
+        <article class="rounded-2xl bg-white dark:bg-neutral-900 shadow-sm hover:shadow-soft transition p-3">
+          <picture>
+            <source srcset="https://placehold.co/600x400/webp?text=Care" type="image/webp" />
+            <img loading="lazy" src="https://placehold.co/600x400/png?text=Care" alt="مجموعة عناية بالطفل" class="w-full h-40 object-cover rounded-xl" />
+          </picture>
+          <h3 class="mt-3 font-semibold">طقم عناية</h3>
+          <p class="text-sm text-gray-500 dark:text-neutral-400">مشط + مقص + ميزان حرارة</p>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="font-bold">349 ج.م</span>
+            <button class="inline-flex items-center gap-1 bg-pink-600 hover:bg-pink-700 text-white px-3 py-1.5 rounded-full text-sm">
+              <span class="material-icons text-[18px]" aria-hidden="true">add_shopping_cart</span> أضيفي
+            </button>
+          </div>
+        </article>
+        <!-- Card -->
+        <article class="rounded-2xl bg-white dark:bg-neutral-900 shadow-sm hover:shadow-soft transition p-3">
+          <picture>
+            <source srcset="https://placehold.co/600x400/webp?text=Toy" type="image/webp" />
+            <img loading="lazy" src="https://placehold.co/600x400/png?text=Toy" alt="لعبة مهدئة للرضّع" class="w-full h-40 object-cover rounded-xl" />
+          </picture>
+          <h3 class="mt-3 font-semibold">لعبة مهدئة</h3>
+          <p class="text-sm text-gray-500 dark:text-neutral-400">أصوات طبيعة ونوم أعمق</p>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="font-bold">259 ج.م</span>
+            <button class="inline-flex items-center gap-1 bg-pink-600 hover:bg-pink-700 text-white px-3 py-1.5 rounded-full text-sm">
+              <span class="material-icons text-[18px]" aria-hidden="true">add_shopping_cart</span> أضيفي
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="reveal max-w-6xl mx-auto px-4 md:px-0 mt-10" aria-labelledby="testi-heading">
+      <h2 id="testi-heading" class="text-xl md:text-2xl font-bold mb-4">قالوا عنّا</h2>
+      <div class="grid md:grid-cols-3 gap-4 md:gap-6">
+        <figure class="rounded-2xl bg-white dark:bg-neutral-900 p-4 shadow-sm">
+          <blockquote class="text-sm text-gray-600 dark:text-neutral-300">جودة ممتازة وخدمة عملاء محترمة. الشحن كان أسرع مما توقعت.</blockquote>
+          <figcaption class="mt-3 flex items-center gap-2 text-sm"><span class="material-icons text-pink-500">verified</span> أميرة م.</figcaption>
+        </figure>
+        <figure class="rounded-2xl bg-white dark:bg-neutral-900 p-4 shadow-sm">
+          <blockquote class="text-sm text-gray-600 dark:text-neutral-300">الكورس ساعدني أفهم روتين النوم والرضاعة. أنصح بيه كل أم جديدة.</blockquote>
+          <figcaption class="mt-3 flex items-center gap-2 text-sm"><span class="material-icons text-pink-500">verified</span> منى س.</figcaption>
+        </figure>
+        <figure class="rounded-2xl bg-white dark:bg-neutral-900 p-4 shadow-sm">
+          <blockquote class="text-sm text-gray-600 dark:text-neutral-300">أسعار حلوة ومنتجات أصلية فعلًا. شكراً لكم.</blockquote>
+          <figcaption class="mt-3 flex items-center gap-2 text-sm"><span class="material-icons text-pink-500">verified</span> علا ع.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Newsletter / CTA -->
+    <section class="reveal max-w-6xl mx-auto px-4 md:px-0 mt-10">
+      <div class="rounded-3xl bg-gradient-to-l from-pink-600 to-rose-400 dark:from-pink-700 dark:to-rose-500 text-white p-6 md:p-10 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold mb-1">انضمي لنشرة الأمهات</h2>
+          <p class="opacity-90 text-sm md:text-base"> نصائح أسبوعية وعروض خاصة على الإيميل – بدون سبام. </p>
+        </div>
+        <form class="w-full md:w-auto flex gap-2" onsubmit="event.preventDefault(); alert('تم الاشتراك بنجاح ♥');">
+          <label class="sr-only" for="email">الإيميل</label>
+          <input id="email" type="email" required placeholder="أدخلي بريدك" class="w-full md:w-72 px-4 py-2.5 rounded-full text-neutral-900" />
+          <button class="bg-neutral-900 hover:bg-neutral-800 text-white px-5 py-2.5 rounded-full">اشتركي</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-8 mt-12">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6 px-4 md:px-0 text-sm">
+      <div>
+        <h3 class="font-bold mb-2">عن مامي مصر</h3>
+        <p class="text-white/80">منصّة موثوقة للأم والطفل: منتجات أصلية، محتوى عربي موثّق، وكورس أمومة تفاعلي.</p>
+      </div>
+      <nav aria-label="روابط سريعة">
+        <h3 class="font-bold mb-2">روابط</h3>
+        <ul class="space-y-1 text-white/80">
+          <li><a href="#products" class="hover:text-pink-300">المنتجات</a></li>
+          <li><a href="#blog" class="hover:text-pink-300">المدونة</a></li>
+          <li><a href="#course" class="hover:text-pink-300">الكورس</a></li>
+          <li><a href="#about" class="hover:text-pink-300">من نحن</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3 class="font-bold mb-2">تواصل</h3>
+        <p class="text-white/80">support@mamy-eg.com</p>
+        <div class="mt-2 flex gap-3 text-white/90">
+          <a href="#" aria-label="فيسبوك" class="hover:text-pink-300"><span class="material-icons">facebook</span></a>
+          <a href="#" aria-label="إنستجرام" class="hover:text-pink-300"><span class="material-icons">photo_camera</span></a>
+          <a href="#" aria-label="تويتر" class="hover:text-pink-300"><span class="material-icons">alternate_email</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center text-white/70 mt-6">© <span id="year"></span> مامي مصر — جميع الحقوق محفوظة</div>
+  </footer>
+
+  <!-- Scripts: slider, theme, a11y, performance helpers -->
+  <script>
+    // ===== Theme: dark/light (persist to localStorage) =====
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') root.classList.add('dark');
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // ===== Header shrink on scroll =====
+    const header = document.getElementById('site-header');
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      header.style.boxShadow = y > 10 ? '0 8px 20px -12px rgba(0,0,0,.25)' : '';
+      header.style.paddingTop = y > 10 ? '' : '';
+      // optional hide/reveal based on direction
+      lastY = y;
+    });
+
+    // ===== Mobile menu =====
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // ===== Slider (with pause on hover, swipe, visibility handling) =====
+    const slides = document.querySelectorAll('.slide');
+    const indicators = document.querySelectorAll('.indicator');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const sliderEl = document.querySelector('.hero-slider');
+    let current = 0;
+    let intervalId;
+
+    function showSlide(index){
+      slides.forEach((s,i)=>{
+        s.style.opacity = '0';
+        indicators[i].classList.remove('opacity-100','scale-110');
+        indicators[i].setAttribute('aria-selected','false');
+      });
+      slides[index].style.opacity = '1';
+      indicators[index].classList.add('opacity-100','scale-110');
+      indicators[index].setAttribute('aria-selected','true');
+    }
+
+    function next(){ current = (current+1)%slides.length; showSlide(current); }
+    function prev(){ current = (current-1+slides.length)%slides.length; showSlide(current); }
+
+    function startAuto(){ stopAuto(); intervalId = setInterval(next, 5000); }
+    function stopAuto(){ if(intervalId) clearInterval(intervalId); }
+
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', prev);
+    indicators.forEach((btn,i)=> btn.addEventListener('click', ()=>{ current=i; showSlide(current); }));
+
+    // Pause on hover
+    sliderEl.addEventListener('mouseenter', stopAuto);
+    sliderEl.addEventListener('mouseleave', startAuto);
+
+    // Pause when tab hidden
+    document.addEventListener('visibilitychange', ()=> document.hidden ? stopAuto() : startAuto());
+
+    // Swipe support (touch)
+    let startX=null;
+    sliderEl.addEventListener('touchstart', (e)=>{ startX = e.touches[0].clientX; }, {passive:true});
+    sliderEl.addEventListener('touchmove', (e)=>{
+      if(startX===null) return; const dx = e.touches[0].clientX - startX; if(Math.abs(dx) > 50){ dx<0 ? next() : prev(); startX = null; }
+    }, {passive:true});
+    sliderEl.addEventListener('touchend', ()=> startX=null);
+
+    // Init
+    showSlide(current);
+    startAuto();
+
+    // ===== Reveal on scroll (IntersectionObserver) =====
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('is-visible'); io.unobserve(entry.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el=> io.observe(el));
+
+    // ===== Year in footer =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
